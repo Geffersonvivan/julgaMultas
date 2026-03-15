@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Database
+db.sqlite3
+db.sqlite3-journal
+
+# Logs
+*.log
+debug_julgamultas.txt
+railway_logs.txt
+
+# Credentials
+!railway.json
+!res1.json
+*credentials*.json
+gcp-credentials*.json
+
+# Django stuff
+media/
+uploads/
+staticfiles/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+
+# Temporary or local files
+dummy.pdf
+touch
+*.MD  # Maybe not? They have Ideias.MD and servidor.MD. I'll un-ignore MD files but keep others.

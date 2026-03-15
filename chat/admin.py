@@ -1,0 +1,62 @@
+from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.contrib.auth.models import User
+from .models import ConfiguracaoParecer, ParecerFinal, Parecer, Pasta, UserProfile, JulgaMultasCacheConfig, JulgaMultasCacheEntry, AiRequestLog
+
+class UserProfileInline(admin.StackedInline):
+    model = UserProfile
+    can_delete = False
+    verbose_name_plural = 'Perfil de Créditos e Assinatura'
+    fields = ('credits', 'is_pro', 'subscription_status', 'mp_customer_id', 'can_view_global_stats')
+    
+@admin.register(AiRequestLog)
+class AiRequestLogAdmin(admin.ModelAdmin):
+    list_display = ('provider', 'fase', 'user', 'input_tokens', 'output_tokens', 'data_requisicao')
+    list_filter = ('provider', 'fase')
+    search_fields = ('user__username', 'parecer_referencia__nome_processo')
+
+
+class UserAdmin(BaseUserAdmin):
+    inlines = (UserProfileInline,)
+
+# Re-registrar o UserAdmin
+admin.site.unregister(User)
+admin.site.register(User, UserAdmin)
+
+@admin.register(JulgaMultasCacheConfig)
+class JulgaMultasCacheConfigAdmin(admin.ModelAdmin):
+    list_display = ('is_active', 'total_requests', 'total_hits', 'hit_rate')
+    readonly_fields = ('total_requests', 'total_hits', 'hit_rate')
+
+@admin.register(JulgaMultasCacheEntry)
+class JulgaMultasCacheEntryAdmin(admin.ModelAdmin):
+    list_display = ('cache_key', 'hit_count', 'created_at')
+    search_fields = ('cache_key',)
+    readonly_fields = ('created_at', 'hit_count')
+
+from .models import ConfiguracaoParecer, ParecerFinal, Parecer, Pasta, UserProfile, JulgaMultasCacheConfig, JulgaMultasCacheEntry, AiRequestLog, JulgaMultasVersion
+
+@admin.register(JulgaMultasVersion)
+class JulgaMultasVersionAdmin(admin.ModelAdmin):
+    list_display = ('__str__', 'major', 'minor', 'patch', 'atualizado_em')
+    readonly_fields = ('logica_hash', 'atualizado_em')
+    fieldsets = (
+        ('Versionamento Semântico', {
+            'fields': ('major', 'minor', 'patch'),
+            'description': 'Atenção: A JULGAMULTAS atualiza automaticamente o "Minor" (2ª casa) quando a Lógica JULGAMULTAS muda. Use o "Patch" (3ª casa) para indicar atualizações de Leis no Vertex AI.'
+        }),
+        ('Sistema (Apenas Leitura)', {
+            'fields': ('logica_hash', 'atualizado_em')
+        }),
+    )
+
+    def has_add_permission(self, request):
+        # Apenas um registro permitido (Singleton)
+        if self.model.objects.count() >= 1:
+            return False
+        return super().has_add_permission(request)
+
+admin.site.register(ConfiguracaoParecer)
+admin.site.register(ParecerFinal)
+admin.site.register(Parecer)
+admin.site.register(Pasta)

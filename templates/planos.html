@@ -1,0 +1,362 @@
+{% load socialaccount %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planos - JULGAMULTAS/SC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-main: #f0f4f9;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: #1f2937;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Genspark pricing style card hover effects */
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- Simple Header -->
+    <header class="p-6 flex justify-between items-center w-full max-w-7xl mx-auto">
+        <div class="flex items-center gap-2">
+            <!-- Vazio intencionalmente -->
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="/" class="text-sm font-medium text-gray-500 hover:text-gray-900 transition">Voltar ao Chat</a>
+            {% if not request.user.is_authenticated %}
+            <a href="/"
+                class="px-5 py-2 rounded-full bg-gray-900 text-white text-sm font-medium hover:bg-black transition">Entrar</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Pricing Section -->
+    <!-- Pricing Section -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-6 py-12 flex flex-col items-center">
+
+        <div class="text-center max-w-3xl mb-12">
+            <h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-tight mb-6 gradient-text">Escolha o plano
+                ideal para suas análises
+            </h1>
+            <p class="text-lg text-gray-600 mb-4">Selecione o plano conforme o volume de processos que você julga por
+                mês e conte com apoio técnico para tornar cada decisão mais rápida, segura e padronizada.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl mb-16">
+
+            <!-- Basic Tier -->
+            <div class="pricing-card bg-white rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col">
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Plano Básico</h3>
+                    <p class="text-sm text-gray-500 font-semibold mb-1">Sessões Ordinárias</p>
+                    <p class="text-sm text-gray-400 h-10">Para membros julgadores com até 40 processos/mês.</p>
+                </div>
+                <div class="mb-8 block">
+                    <span class="text-5xl font-bold text-gray-900">R$720</span>
+                    <span class="text-gray-500">/mês</span>
+                </div>
+                <!-- keeping url checkout structure -->
+                <a href="{% url 'checkout' %}?plan=basic" target="_blank"
+                    class="w-full block text-center py-3 rounded-xl border-2 border-gray-200 text-gray-800 font-semibold hover:bg-gray-50 transition mb-8">
+                    Assinar Básico
+                </a>
+
+                <div class="flex-1">
+                    <p class="text-sm font-bold text-gray-900 mb-4">Inclui:</p>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 min-w-4">✓</span> <span>Até <b>40</b> pareceres por mês, com
+                                apoio técnico em cada julgamento</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 min-w-4">✓</span> <span>Indicado para julgadores que atuam apenas
+                                em sessões ordinárias</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 min-w-4">✓</span> <span>Controle simples: 1 processo completo = 1
+                                crédito</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 min-w-4">✓</span> <span><b>4 créditos extras</b> por mês, sem
+                                custo (válidos por 30 dias)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 min-w-4">✓</span> <span>Exportação dos resultados em DOC e PDF
+                                pronto para protocolar, facilitando sua rotina</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 min-w-4">✓</span> <span>Suporte via WhatsApp para
+                                dúvidas rápidas.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Pro Tier (Highlighted) -->
+            <div
+                class="pricing-card relative bg-gray-900 rounded-3xl p-8 shadow-xl flex flex-col transform md:scale-105 border border-gray-800 z-10 w-full">
+                <!-- Highlight badge -->
+                <div
+                    class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-[#4285f4] to-[#9b72cb] text-white px-4 py-1 rounded-full text-xs font-bold tracking-wider uppercase shadow-md">
+                    Mais Eficiente
+                </div>
+
+                <div class="mb-6 pt-2">
+                    <h3 class="text-xl font-bold text-white mb-2">Plano Profissional</h3>
+                    <p class="text-sm text-gray-300 font-semibold mb-1">Sessões Ordinárias + Extraordinárias</p>
+                    <p class="text-sm text-gray-400 h-10">Para membros julgadores com até 80 processos/mês.</p>
+                </div>
+                <div class="mb-8">
+                    <span class="text-5xl font-bold text-white">R$1.440</span>
+                    <span class="text-gray-400">/mês</span>
+                </div>
+                <a href="{% url 'checkout' %}?plan=pro" target="_blank"
+                    class="w-full block text-center py-3 rounded-xl bg-gradient-to-r from-[#4285f4] via-[#9b72cb] to-[#d96570] text-white font-semibold hover:opacity-90 transition shadow-lg mb-8">
+                    Assinar Profissional
+                </a>
+
+                <div class="flex-1">
+                    <p class="text-sm font-bold text-white mb-4">Tudo do Básico, mais:</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 min-w-4">✦</span> <span>Até <b>80</b> pareceres por mês, ideal
+                                para quem participa de sessões ordinárias e extraordinárias</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 min-w-4">✦</span> <span>Pensado para julgadores que atuam em
+                                várias sessões, com grandes volumes de processos</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 min-w-4">✦</span> <span>Mais capacidade de IA dedicada,
+                                garantindo análises mais rápidas</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 min-w-4">✦</span> <span>Controle simples: 1 processo completo =
+                                1 crédito</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 min-w-4">✦</span> <span><b>8 créditos extras</b> por mês, sem
+                                custo (válidos por 30 dias)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 min-w-4">✦</span> <span>Exportação dos resultados em DOC e PDF
+                                pronto para protocolar, facilitando sua rotina</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 min-w-4">✦</span> <span>Suporte via WhatsApp para
+                                dúvidas rápidas.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full max-w-4xl text-center mb-12">
+            <p
+                class="text-sm text-gray-500 bg-white p-4 px-6 md:px-8 rounded-2xl border border-gray-100 shadow-sm inline-block">
+                Cada crédito oferece subsídios para a elaboração de um parecer fundamentado na CF, no CTB, em normas
+                infralegais, resoluções do CONTRAN e entendimento do CETRAN/SC, sem substituir a análise técnica e a
+                decisão final do Membro Julgador.</p>
+        </div>
+
+        <!-- Créditos Extras Section -->
+        <div
+            class="w-full max-w-4xl bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl p-8 border border-gray-200 shadow-sm flex flex-col md:flex-row items-center gap-8 mb-16">
+            <div class="flex-1">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">Créditos Extras</h3>
+                <p class="text-gray-600 mb-6 text-sm">Para quando você zerou os créditos (inclusive bônus) e precisa
+                    continuar julgando com apoio do P‑JULGAMULTAS/SC.</p>
+
+                <ul class="space-y-2 text-sm text-gray-700">
+                    <li class="flex items-center gap-2">
+                        <span class="text-green-500">⚡</span> Ativação imediata, sem burocracia, para seguir julgando
+                        com apoio técnico
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-blue-500">🛡️</span> Mantém o nível de blindagem normativa do seu plano
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-purple-500">✨</span> Ideal para acúmulo inesperado de recursos ou situações
+                        excepcionais no mês
+                    </li>
+                </ul>
+            </div>
+
+            <div
+                class="flex flex-col items-center bg-white p-6 rounded-2xl shadow-sm border border-gray-100 min-w-[250px]">
+                <div class="mb-4 text-center">
+                    <span class="text-4xl font-bold text-gray-900">R$ 20,00</span>
+                    <span class="text-gray-500">/cada</span>
+                </div>
+                <a href="{% url 'checkout' %}?plan=extra" target="_blank"
+                    class="w-full text-center py-3 px-6 rounded-xl bg-gray-900 text-white font-semibold hover:bg-black transition shadow-md">
+                    Comprar Crédito Extra
+                </a>
+            </div>
+        </div>
+
+
+
+        <!-- FAQ Section minimal -->
+        <div class="mt-8 w-full max-w-3xl border-t border-gray-200 pt-16">
+            <h3 class="text-2xl font-bold text-center mb-10 text-gray-800">Dúvidas Frequentes</h3>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <details
+                    class="group bg-white rounded-xl shadow-sm border border-gray-100 open:shadow-md transition-all duration-300">
+                    <summary
+                        class="flex justify-between items-center font-bold cursor-pointer p-5 list-none hover:bg-gray-50 transition-colors text-gray-900 [&::-webkit-details-marker]:hidden">
+                        <span>Preciso assinar para testar?</span>
+                        <span class="transition duration-300 group-open:rotate-180 text-gray-400">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 text-sm p-5 pt-0 border-t border-gray-50 leading-relaxed mt-2">
+                        Não. Você pode julgar até 2 processos completos de forma 100% gratuita, usando a conta Visitante
+                        ou criando sua própria conta, sem exigir cartão de crédito prévio.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details
+                    class="group bg-white rounded-xl shadow-sm border border-gray-100 open:shadow-md transition-all duration-300">
+                    <summary
+                        class="flex justify-between items-center font-bold cursor-pointer p-5 list-none hover:bg-gray-50 transition-colors text-gray-900 [&::-webkit-details-marker]:hidden">
+                        <span>O P‑JULGAMULTAS/SC substitui o Membro Julgador?</span>
+                        <span class="transition duration-300 group-open:rotate-180 text-gray-400">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 text-sm p-5 pt-0 border-t border-gray-50 leading-relaxed mt-2">
+                        Não. A plataforma é um sistema de apoio técnico: organiza as informações, sugere fundamentos e
+                        ajuda na redação, mas a análise do caso e a decisão final são sempre de responsabilidade do
+                        Membro Julgador.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details
+                    class="group bg-white rounded-xl shadow-sm border border-gray-100 open:shadow-md transition-all duration-300">
+                    <summary
+                        class="flex justify-between items-center font-bold cursor-pointer p-5 list-none hover:bg-gray-50 transition-colors text-gray-900 [&::-webkit-details-marker]:hidden">
+                        <span>Como funcionam os créditos e os planos?</span>
+                        <span class="transition duration-300 group-open:rotate-180 text-gray-400">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 text-sm p-5 pt-0 border-t border-gray-50 leading-relaxed mt-2">
+                        Cada processo completo utiliza 1 crédito. Os planos Básico e Profissional incluem uma quantidade
+                        mensal de créditos e um bônus de créditos extras. Se precisar, você pode comprar créditos extras
+                        avulsos a qualquer momento.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details
+                    class="group bg-white rounded-xl shadow-sm border border-gray-100 open:shadow-md transition-all duration-300">
+                    <summary
+                        class="flex justify-between items-center font-bold cursor-pointer p-5 list-none hover:bg-gray-50 transition-colors text-gray-900 [&::-webkit-details-marker]:hidden">
+                        <span>E se eu não quiser mais usar o sistema, como cancelo?</span>
+                        <span class="transition duration-300 group-open:rotate-180 text-gray-400">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 text-sm p-5 pt-0 border-t border-gray-50 leading-relaxed mt-2">
+                        Você só paga pelo que consome. Não há fidelidade nem mensalidade obrigatória: se parar de julgar
+                        com o P‑JULGAMULTAS/SC, basta não adquirir novos créditos. Sua conta e seu histórico permanecem
+                        acessíveis, sem cobranças ocultas.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 5 -->
+                <details
+                    class="group bg-white rounded-xl shadow-sm border border-gray-100 open:shadow-md transition-all duration-300">
+                    <summary
+                        class="flex justify-between items-center font-bold cursor-pointer p-5 list-none hover:bg-gray-50 transition-colors text-gray-900 [&::-webkit-details-marker]:hidden">
+                        <span>Meus dados e processos ficam seguros na plataforma?</span>
+                        <span class="transition duration-300 group-open:rotate-180 text-gray-400">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 text-sm p-5 pt-0 border-t border-gray-50 leading-relaxed mt-2">
+                        Sim. Os dados são armazenados em ambiente seguro, com acesso restrito à sua conta, e utilizados
+                        apenas para gerar e registrar seus pareceres, seguindo as melhores práticas de segurança e
+                        confidencialidade aplicáveis a sistemas jurídicos online. Eles não são utilizados para treinar
+                        modelos de inteligência artificial de forma generativa ou regenerativa, sendo tratados
+                        exclusivamente para o funcionamento da plataforma e em conformidade com a LGPD, sem reutilização
+                        para treinamento de modelos compartilhados com outros usuários.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 6 -->
+                <details
+                    class="group bg-white rounded-xl shadow-sm border border-gray-100 open:shadow-md transition-all duration-300">
+                    <summary
+                        class="flex justify-between items-center font-bold cursor-pointer p-5 list-none hover:bg-gray-50 transition-colors text-gray-900 [&::-webkit-details-marker]:hidden">
+                        <span>Tenho suporte via WhatsApp? Como funciona?</span>
+                        <span class="transition duration-300 group-open:rotate-180 text-gray-400">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 text-sm p-5 pt-0 border-t border-gray-50 leading-relaxed mt-2">
+                        Sim. Todos os planos contam com suporte, via WhatsApp, para dúvidas pontuais e rápidas sobre o
+                        uso da plataforma, com prazo de resposta de até 48 horas úteis.
+                    </div>
+                </details>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="py-8 text-center text-sm text-gray-400 mt-10">
+        <p>&copy; 2026 JULGAMULTAS/SC. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+
+</html>
